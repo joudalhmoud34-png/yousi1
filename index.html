@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eid Gift for Yousi</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg1: #160f1f;
+      --bg2: #2a1637;
+      --bg3: #4b1f4a;
+      --gold: #f3c67a;
+      --gold-dark: #c9923f;
+      --pink: #f5bfd6;
+      --rose: #d86b9d;
+      --rose-dark: #a73f6d;
+      --paper: #fff8fc;
+      --text: #533347;
+      --white-soft: rgba(255,255,255,0.8);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 210, 235, 0.12), transparent 22%),
+        radial-gradient(circle at 80% 25%, rgba(255, 227, 170, 0.10), transparent 20%),
+        radial-gradient(circle at 50% 80%, rgba(255, 160, 210, 0.12), transparent 26%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      padding: 30px 0 50px;
+    }
+
+    .bg-video-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-video-wrap.show {
+      opacity: 0.28;
+    }
+
+    .bg-video-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(22, 15, 31, 0.55), rgba(42, 22, 55, 0.4), rgba(75, 31, 74, 0.55));
+    }
+
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sparkles,
+    .hearts,
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: white;
+      opacity: 0.4;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.15;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(2.2);
+      }
+    }
+
+    .floating-heart,
+    .petal {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: riseUp linear forwards;
+    }
+
+    .floating-heart {
+      color: rgba(255, 196, 220, 0.95);
+      text-shadow: 0 0 12px rgba(255, 174, 209, 0.45);
+    }
+
+    .petal {
+      color: rgba(255, 235, 245, 0.85);
+      font-size: 14px;
+    }
+
+    @keyframes riseUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-115vh) rotate(180deg) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    .glow-orb {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 205, 224, 0.18), transparent 70%);
+      filter: blur(35px);
+      animation: pulseGlow 5s ease-in-out infinite;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.8;
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.15);
+        opacity: 1;
+      }
+    }
+
+    .page-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .scene {
+      position: relative;
+      width: 460px;
+      height: 640px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .title {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #ffe3ef;
+      font-size: 22px;
+      letter-spacing: 1px;
+      text-shadow: 0 0 16px rgba(255, 194, 220, 0.35);
+      text-align: center;
+      width: 100%;
+    }
+
+    .subtitle {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.72);
+      font-size: 14px;
+      text-align: center;
+      width: 100%;
+      letter-spacing: 0.5px;
+    }
+
+    .gift-box {
+      position: absolute;
+      bottom: 110px;
+      width: 340px;
+      height: 230px;
+      border-radius: 26px;
+      background:
+        linear-gradient(145deg, #f9d2e3, #e699bd 45%, #d16b99 100%);
+      box-shadow:
+        0 22px 45px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.5),
+        inset 0 -6px 18px rgba(150, 39, 90, 0.18);
+      transition: transform 1s ease, opacity 0.9s ease;
+      overflow: visible;
+    }
+
+    .gift-box::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffe4a3, var(--gold-dark));
+      box-shadow: inset 0 0 12px rgba(255,255,255,0.35);
+    }
+
+    .gift-box::after {
+      content: "";
+      position: absolute;
+      top: 96px;
+      left: 0;
+      width: 100%;
+      height: 34px;
+      background: linear-gradient(90deg, #ffe4a3, var(--gold-dark), #ffe4a3);
+      box-shadow: inset 0 0 12px rgba(255,255,255,0.35);
+    }
+
+    .lid {
+      position: absolute;
+      left: -8px;
+      top: -54px;
+      width: 356px;
+      height: 86px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ffdeeb, #ea9fc3 50%, #cf709e);
+      box-shadow:
+        0 16px 28px rgba(0,0,0,0.28),
+        inset 0 1px 0 rgba(255,255,255,0.6);
+      transform-origin: center bottom;
+      transition: transform 1.2s ease;
+      z-index: 5;
+    }
+
+    .lid::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffe4a3, var(--gold-dark));
+    }
+
+    .bow {
+      position: absolute;
+      left: 50%;
+      top: -14px;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 60px;
+      z-index: 6;
+    }
+
+    .loop {
+      position: absolute;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      border: 10px solid var(--gold);
+      border-radius: 50% 50% 45% 45%;
+      box-shadow: 0 0 10px rgba(255, 229, 161, 0.3);
+    }
+
+    .loop.left {
+      left: 4px;
+      transform: rotate(-18deg);
+    }
+
+    .loop.right {
+      right: 4px;
+      transform: rotate(18deg);
+    }
+
+    .knot {
+      position: absolute;
+      left: 50%;
+      top: 16px;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff0be, var(--gold-dark));
+      box-shadow: 0 0 12px rgba(255, 226, 145, 0.45);
+    }
+
+    .key-wrap {
+      position: absolute;
+      top: 126px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      transition: transform 0.6s ease, opacity 0.5s ease;
+      animation: floatKey 2.8s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    @keyframes floatKey {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-10px); }
+    }
+
+    .key {
+      font-size: 58px;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.28));
+      user-select: none;
+    }
+
+    .key-text {
+      margin-top: 6px;
+      text-align: center;
+      color: #ffe8f1;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+    }
+
+    .lock {
+      position: absolute;
+      left: 50%;
+      top: 88px;
+      transform: translateX(-50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fff1b6, #d39a3f);
+      box-shadow:
+        0 10px 20px rgba(0,0,0,0.20),
+        inset 0 1px 0 rgba(255,255,255,0.55);
+      z-index: 7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7b4e12;
+      font-size: 28px;
+    }
+
+    .lock::before {
+      content: "";
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 30px;
+      border: 8px solid #f4cf73;
+      border-bottom: none;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .letter-panel {
+      position: absolute;
+      left: 50%;
+      bottom: 138px;
+      transform: translateX(-50%) translateY(40px) scale(0.92);
+      width: 350px;
+      height: 130px;
+      border-radius: 24px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,245,250,0.96));
+      border: 1px solid rgba(230, 180, 205, 0.8);
+      box-shadow:
+        0 18px 36px rgba(0,0,0,0.24),
+        inset 0 1px 0 rgba(255,255,255,0.75);
+      padding: 24px 22px 18px;
+      z-index: 3;
+      opacity: 0;
+      transition:
+        transform 1.2s ease,
+        opacity 1s ease,
+        height 0.8s ease;
+      overflow: hidden;
+    }
+
+    .letter-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(255,255,255,0.55), transparent 26%);
+      pointer-events: none;
+      border-radius: 24px;
+    }
+
+    .letter-header {
+      text-align: center;
+      color: var(--rose-dark);
+      font-size: 28px;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .letter-body {
+      height: calc(100% - 40px);
+      overflow-y: auto;
+      padding-right: 6px;
+      color: var(--text);
+      line-height: 1.9;
+      font-size: 17px;
+      text-align: center;
+      white-space: pre-line;
+      scrollbar-width: thin;
+      scrollbar-color: #d88bab #f8e6ef;
+    }
+
+    .letter-body::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .letter-body::-webkit-scrollbar-track {
+      background: #f8e6ef;
+      border-radius: 10px;
+    }
+
+    .letter-body::-webkit-scrollbar-thumb {
+      background: #d88bab;
+      border-radius: 10px;
+    }
+
+    .signature {
+      display: block;
+      margin-top: 16px;
+      font-style: italic;
+      color: var(--rose-dark);
+      font-size: 18px;
+    }
+
+    .controls {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 20;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 14px;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, #cb5f90, #8f345f);
+      box-shadow: 0 10px 18px rgba(0,0,0,0.22);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.78);
+      font-size: 14px;
+      letter-spacing: 0.4px;
+      text-align: center;
+      width: 100%;
+      animation: softPulse 1.8s infinite;
+      z-index: 15;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .opened .lid {
+      transform: translateY(-26px) rotate(-14deg);
+    }
+
+    .opened .gift-box {
+      transform: translateY(16px);
+    }
+
+    .opened .letter-panel {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-120px) scale(1);
+      height: 410px;
+      z-index: 12;
+    }
+
+    .opened .key-wrap {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-24px);
+      pointer-events: none;
+    }
+
+    .shine {
+      position: absolute;
+      top: -30px;
+      right: -22px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.28), transparent 70%);
+      filter: blur(12px);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border: 2px solid rgba(255, 221, 165, 0.38);
+      opacity: 0.7;
+    }
+
+    .corner-ornament.top-left {
+      top: 16px;
+      left: 16px;
+      border-right: none;
+      border-bottom: none;
+      border-radius: 22px 0 0 0;
+    }
+
+    .corner-ornament.top-right {
+      top: 16px;
+      right: 16px;
+      border-left: none;
+      border-bottom: none;
+      border-radius: 0 22px 0 0;
+    }
+
+    @media (max-width: 520px) {
+      .page-wrap {
+        max-width: 100%;
+      }
+
+      .scene {
+        width: 100vw;
+        height: 640px;
+      }
+
+      .gift-box {
+        width: 300px;
+        height: 210px;
+      }
+
+      .lid {
+        width: 316px;
+      }
+
+      .letter-panel {
+        width: 310px;
+      }
+
+      .letter-header {
+        font-size: 24px;
+      }
+
+      .letter-body {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-video-wrap" id="bgVideoWrap">
+    <video class="bg-video" id="bgVideo" muted loop playsinline>
+      <source src="video.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="glow-orb"></div>
+
+  <div class="sparkles" id="sparkles"></div>
+  <div class="hearts" id="hearts"></div>
+  <div class="petals" id="petals"></div>
+
+  <div class="page-wrap">
+    <div class="scene" id="scene">
+      <div class="title">A Luxury Eid Surprise for Yousi</div>
+      <div class="subtitle">A little key opens a very special message ✨</div>
+
+      <div class="letter-panel" id="letterPanel">
+        <div class="shine"></div>
+        <div class="corner-ornament top-left"></div>
+        <div class="corner-ornament top-right"></div>
+
+        <div class="letter-header">Eid Mubarak, Yousi ❤️</div>
+        <div class="letter-body" id="typedText"></div>
+      </div>
+
+      <div class="gift-box">
+        <div class="lid">
+          <div class="bow">
+            <div class="loop left"></div>
+            <div class="loop right"></div>
+            <div class="knot"></div>
+          </div>
+        </div>
+
+        <div class="lock">♡</div>
+
+        <div class="key-wrap" id="keyWrap" onclick="openGift()">
+          <div class="key">🗝️</div>
+          <div class="key-text">Tap the key to unlock</div>
+        </div>
+      </div>
+
+      <div class="hint" id="hint">Open the gift and enjoy the music</div>
+
+      <div class="controls">
+        <button class="btn" onclick="openGift()">Open Gift</button>
+        <button class="btn" onclick="closeGift()">Close Gift</button>
+        <button class="btn" onclick="playSong()">Play Song</button>
+        <button class="btn" onclick="pauseSong()">Pause Song</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgSong" src="song.mp3" loop></audio>
+
+  <script>
+    const message = `My dearest Yousi,
+
+Eid Mubarak to the most precious person in my heart.
+
+I wanted this greeting to be more than just words, so I made you a little gift filled with love, warmth, and all the sweetest feelings I carry for you.
+
+On this beautiful Eid, I wish you happiness that stays, peace that hugs your heart, and days full of light, comfort, and smiles.
+
+You make everything feel softer, brighter, and more beautiful.
+Having you in my life makes ordinary moments feel special in the most lovely way.
+
+I hope this Eid brings you joy, blessings, and all the beautiful things you deserve.
+And I hope you always remember how deeply appreciated, cherished, and loved you are.
+
+Eid Mubarak, my sweet Yousi.`;
+
+    const scene = document.getElementById("scene");
+    const typedText = document.getElementById("typedText");
+    const hint = document.getElementById("hint");
+    const song = document.getElementById("bgSong");
+    const bgVideo = document.getElementById("bgVideo");
+    const bgVideoWrap = document.getElementById("bgVideoWrap");
+
+    let opened = false;
+    let typingTimer = null;
+    let charIndex = 0;
+    let videoStarted = false;
+
+    function tryAutoPlaySong() {
+      song.play().catch(() => {});
+    }
+
+    function unlockAudioOnce() {
+      song.play().then(() => {
+        document.removeEventListener("click", unlockAudioOnce);
+        document.removeEventListener("touchstart", unlockAudioOnce);
+      }).catch(() => {});
+    }
+
+    function openGift() {
+      if (opened) return;
+
+      opened = true;
+      scene.classList.add("opened");
+      bgVideoWrap.classList.add("show");
+      hint.textContent = "Your message is open 💖";
+
+      burstHearts(18);
+      burstPetals(14);
+
+      typedText.innerHTML = "";
+      charIndex = 0;
+      typeMessage();
+
+      if (!videoStarted) {
+        videoStarted = true;
+        bgVideo.play().catch(() => {});
+      }
+    }
+
+    function closeGift() {
+      opened = false;
+      scene.classList.remove("opened");
+      hint.textContent = "Open the gift and enjoy the music";
+
+      clearTimeout(typingTimer);
+      typedText.innerHTML = "";
+      charIndex = 0;
+    }
+
+    function typeMessage() {
+      if (!opened) return;
+
+      if (charIndex < message.length) {
+        typedText.textContent += message.charAt(charIndex);
+        charIndex++;
+        typingTimer = setTimeout(typeMessage, 28);
+      } else {
+        typedText.innerHTML += `<span class="signature">With all my love, Joud ✨</span>`;
+      }
+    }
+
+    function playSong() {
+      song.play().catch(() => {});
+    }
+
+    function pauseSong() {
+      song.pause();
+    }
+
+    function createSparkles() {
+      const container = document.getElementById("sparkles");
+      for (let i = 0; i < 65; i++) {
+        const star = document.createElement("div");
+        star.className = "sparkle";
+        star.style.left = Math.random() * 100 + "vw";
+        star.style.top = Math.random() * 100 + "vh";
+        star.style.animationDelay = Math.random() * 3 + "s";
+        star.style.animationDuration = (Math.random() * 2 + 2.2) + "s";
+        container.appendChild(star);
+      }
+    }
+
+    function createFloatingHeart() {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 16 + 14) + "px";
+      heart.style.animationDuration = (Math.random() * 3 + 4.5) + "s";
+      document.getElementById("hearts").appendChild(heart);
+
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    function createPetal() {
+      const petal = document.createElement("div");
+      petal.className = "petal";
+      petal.innerHTML = "✦";
+      petal.style.left = Math.random() * 100 + "vw";
+      petal.style.fontSize = (Math.random() * 12 + 10) + "px";
+      petal.style.animationDuration = (Math.random() * 3 + 5) + "s";
+      document.getElementById("petals").appendChild(petal);
+
+      setTimeout(() => petal.remove(), 8500);
+    }
+
+    function burstHearts(count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(createFloatingHeart, i * 90);
+      }
+    }
+
+    function burstPetals(count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(createPetal, i * 80);
+      }
+    }
+
+    createSparkles();
+    setInterval(createFloatingHeart, 700);
+    setInterval(createPetal, 950);
+
+    tryAutoPlaySong();
+    document.addEventListener("click", unlockAudioOnce);
+    document.addEventListener("touchstart", unlockAudioOnce);
+  </script>
+</body>
+</html>
